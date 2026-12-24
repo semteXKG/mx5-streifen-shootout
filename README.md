@@ -1,6 +1,6 @@
 # MX-5 Streifen-Shoot-out
 
-24 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.
+25 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.
 
 **Ansehen: https://semtexkg.github.io/mx5-streifen-shootout/**
 

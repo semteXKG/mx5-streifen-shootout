@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MX-5 Streifen-Shoot-out</title>
-<meta name="description" content="24 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.">
+<meta name="description" content="25 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MX-5 Streifen-Shoot-out">
-<meta property="og:description" content="24 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.">
+<meta property="og:description" content="25 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.">
 <meta property="og:url" content="https://semtexkg.github.io/mx5-streifen-shootout/">
 <meta property="og:image" content="https://semtexkg.github.io/mx5-streifen-shootout/thumb.jpg">
 <meta property="og:image:width" content="1200">
@@ -124,7 +124,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
     <div class="prog"><i id="prog"></i></div>
   </div>
   <div class="info">
-    <div><h1>MX-5 Streifen-Shoot-out</h1><p class="lead" style="margin-top:10px">24 Folien auf dem schwarzen ND2, jede in acht Ansichten, drei davon nachts im Regen. Pfeiltasten wechseln die Farbe, 1 bis 8 die Ansicht. Ein Klick aufs Bild zeigt es groß und in 4K, dort lässt es sich bis in die Details heranzoomen.</p></div>
+    <div><h1>MX-5 Streifen-Shoot-out</h1><p class="lead" style="margin-top:10px">25 Folien auf dem schwarzen ND2, jede in acht Ansichten, drei davon nachts im Regen. Pfeiltasten wechseln die Farbe, 1 bis 8 die Ansicht. Ein Klick aufs Bild zeigt es groß und in 4K, dort lässt es sich bis in die Details heranzoomen.</p></div>
     <div class="name"><div class="big" id="big"></div><div><div class="grp" id="grp"></div><h2 id="nm"></h2></div></div>
     <p class="note" id="note"></p>
     <div class="views" id="views"></div>
@@ -170,7 +170,7 @@ const G=[
  ['lemans','Le Mans','Rennsport-Klassiker als Streifen: Hauptfarbe auf den Bändern, Zweitfarbe als Strich in der Lücke oder an den Rändern.'],
  ['gold','Gold','Vom jetzigen Goldgelb bis zu dunklem Gold mit Metallic-Glitzer, dazu Champagner und Kupfer.'],
  ['gelb','Gelb und Orange','Mehr Leuchtkraft: je gelber, desto lauter auf Schwarz.'],
- ['mehr','Weitere Farben','Weiß, Metalltöne, Rot und Petrol.']];
+ ['mehr','Weitere Farben','Schwarz matt, Weiß, Metalltöne, Rot und Petrol.']];
 const L=[
  ['lemans_gulf','lemans','Gulf',[.25,.56,.80],[.90,.18,0],null,'Hellblau mit orangem Mittelstrich, nach dem Gulf-Look aus Le Mans. Auf Schwarz am klarsten von den dreien.',1],
  ['lemans_martini','lemans','Martini',[.012,.035,.20],[.62,.012,.01],[.22,.52,.82],'Dunkelblau mit hellblauen Rändern und rotem Strich. Das Blau ist noch zu hell, beim echten Martini ist es fast Marine.'],
@@ -191,6 +191,7 @@ const L=[
  ['farbe_zitronengelb','gelb','Zitronengelb',[.72,.62,.004],null,null,'Kühles, sattes Gelb, fast Signalfarbe.'],
  ['farbe_mandarine','gelb','Mandarine',[.70,.20,.004],null,null,'Gelb-Orange, passt noch gut zum Schwarz.',1],
  ['farbe_orange','gelb','Racing-Orange',[.75,.11,.002],null,null,'Am sportlichsten und am lautesten.'],
+ ['farbe_schwarz_matt','mehr','Schwarz matt',[.019,.019,.020],null,null,'Ton in Ton: Matt neben Glanz statt Farbe. In der Sonne klar zu sehen, sonst sehr dezent.'],
  ['farbe_weiss','mehr','Weiß',[.80,.80,.78],null,null,'Passt am besten zu weißen Felgen und Bügel, sehr stimmig.',1],
  ['farbe_silber_metallic','mehr','Silber metallic',[.55,.56,.57],null,null,'Dezent, fast wie ein Werkswagen.'],
  ['farbe_gunmetal_metallic','mehr','Gunmetal metallic',[.13,.135,.14],null,null,'Auf Schwarz kaum zu sehen, ein Effekt für die Nähe.'],
