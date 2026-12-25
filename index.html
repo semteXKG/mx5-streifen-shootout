@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MX-5 Streifen-Shoot-out</title>
-<meta name="description" content="25 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.">
+<meta name="description" content="15 Folien in drei Streifenarten auf einem schwarzen Mazda MX-5, jede in fünf Ansichten und in 4K zum Heranzoomen.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MX-5 Streifen-Shoot-out">
-<meta property="og:description" content="25 Streifenfolien auf einem schwarzen Mazda MX-5, jede in acht Ansichten und in 4K zum Heranzoomen.">
+<meta property="og:description" content="15 Folien in drei Streifenarten auf einem schwarzen Mazda MX-5, jede in fünf Ansichten und in 4K zum Heranzoomen.">
 <meta property="og:url" content="https://semtexkg.github.io/mx5-streifen-shootout/">
 <meta property="og:image" content="https://semtexkg.github.io/mx5-streifen-shootout/thumb.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,6 +55,13 @@ button,select,input{font:inherit;color:inherit}
 .ctl button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
 .ctl .play{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wahl{display:grid;gap:6px}
+.wahl h3{font-size:17px;font-family:"Instrument Sans",sans-serif;font-weight:600}
+.arten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.arten button{min-height:44px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;gap:6px;justify-items:center;font-size:15px}
+.arten button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.arten svg{width:72px;height:26px;border-radius:4px;background:#17181a}
+.paar{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px;align-items:end}
 /* Farbschiene */
 .rail{display:grid;gap:14px}
 .rail h3{font-size:17px;font-family:"Instrument Sans",sans-serif;font-weight:600;margin-bottom:6px}
@@ -73,6 +80,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .wipe .bar::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .wipe .la,.wipe .lb{position:absolute;top:12px;background:rgba(10,10,10,.72);color:#fff;padding:5px 11px;border-radius:999px;font-size:14px}
 .wipe .la{left:12px}.wipe .lb{right:12px}
+@media(max-width:560px){.wipe .lb{top:48px}}
 label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 select{min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
@@ -107,6 +115,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 .gross .wer{position:absolute;left:12px;top:12px;max-width:calc(100% - 90px);display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 8px;border-radius:999px;background:rgba(10,10,10,.66);font-weight:600}
 .gross .wer i{width:32px;height:32px;border-radius:50%;flex:none}
 .gross .leiste{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
+.gross .arten-g{bottom:68px}
 .gross .leiste button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,10,.66);font-size:14px}
 .gross .leiste button:first-child{margin-left:auto}.gross .leiste button:last-child{margin-right:auto}
 .gross .leiste button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
@@ -124,10 +133,11 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
     <div class="prog"><i id="prog"></i></div>
   </div>
   <div class="info">
-    <div><h1>MX-5 Streifen-Shoot-out</h1><p class="lead" style="margin-top:10px">25 Folien auf dem schwarzen ND2, jede in acht Ansichten, drei davon nachts im Regen. Pfeiltasten wechseln die Farbe, 1 bis 8 die Ansicht. Ein Klick aufs Bild zeigt es groß und in 4K, dort lässt es sich bis in die Details heranzoomen.</p></div>
+    <div><h1>MX-5 Streifen-Shoot-out</h1><p class="lead" style="margin-top:10px">15 Folien auf dem schwarzen ND2, jede in drei Streifenarten und fünf Ansichten. Pfeiltasten wechseln die Farbe, 1 bis 5 die Ansicht, S die Streifen. Ein Klick aufs Bild zeigt es groß und in 4K, dort lässt es sich bis in die Details heranzoomen.</p></div>
     <div class="name"><div class="big" id="big"></div><div><div class="grp" id="grp"></div><h2 id="nm"></h2></div></div>
     <p class="note" id="note"></p>
-    <div class="views" id="views"></div>
+    <div class="wahl"><h3 id="ha">Streifen</h3><div class="arten" id="arten" role="group" aria-labelledby="ha"></div><p class="grp" id="mass"></p></div>
+    <div class="wahl"><h3 id="hv">Ansicht</h3><div class="views" id="views" role="group" aria-labelledby="hv"></div></div>
     <div class="ctl"><button id="prev" aria-label="Vorherige Farbe">← Zurück</button><button id="next" aria-label="Nächste Farbe">Weiter →</button><button class="play" id="play">Alle durchspielen</button></div>
     <div class="rail" id="rail"></div>
     <p class="grp">Der Punkt am Farbkreis markiert meine Empfehlung je Gruppe.</p>
@@ -137,10 +147,10 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <section class="band sec"><div class="wrap cmp">
   <div class="wipe" id="wipe"><img class="a" id="wa" alt=""><img class="b" id="wb" alt=""><div class="bar"></div><span class="la" id="la"></span><span class="lb" id="lb"></span><button class="max" id="wmax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Groß ansehen</button></div>
   <div class="info">
-    <h2>Zwei Folien im direkten Vergleich</h2>
-    <p class="lead">Gleiche Kamera, gleiches Licht. Ziehe die Trennlinie über das Bild.</p>
-    <label>Links<select id="sa"></select></label>
-    <label>Rechts<select id="sb"></select></label>
+    <h2>Direkter Vergleich</h2>
+    <p class="lead">Farbe gegen Farbe oder breit gegen schmal: gleiche Kamera, gleiches Licht. Ziehe die Trennlinie über das Bild.</p>
+    <div class="paar"><label>Links<select id="sa"></select></label><select id="ta" aria-label="Streifen links"></select></div>
+    <div class="paar"><label>Rechts<select id="sb"></select></label><select id="tb" aria-label="Streifen rechts"></select></div>
     <label>Ansicht<select id="sv"></select></label>
     <label>Trennlinie<input type="range" id="sx" min="0" max="100" value="50"></label>
   </div>
@@ -149,7 +159,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <div id="gals"></div>
 
 <section class="band sec"><div class="wrap foot">
-  <p>Alle Bilder sind Renderings aus Blender, keine Fotos: Cycles, 3840 × 2880 Pixel, 128 bis 224 Samples, Folie als Maske im Lackmaterial. Die Farben sind auf dem Bildschirm nur Annäherungen, echte Folienmuster können je nach Hersteller abweichen. In den Nachtbildern fällt gelbes Natriumlicht auf das Auto, das verschiebt jede Farbe: Weiß wirkt cremefarben, Blau grünlich.</p>
+  <p>Alle Bilder sind Renderings aus Blender, keine Fotos: Cycles, 3840 × 2880 Pixel, 128 bis 224 Samples, Folie als Maske im Lackmaterial. Die Farben sind auf dem Bildschirm nur Annäherungen, echte Folienmuster können je nach Hersteller abweichen. In den Nachtbildern fällt gelbes Natriumlicht auf das Auto, das verschiebt jede Farbe: Weiß wirkt zum Beispiel cremefarben.</p>
 </div></section>
 
 <dialog class="gross" id="gross" aria-label="Großansicht">
@@ -158,76 +168,77 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
   <button class="rund zu" data-zu aria-label="Großansicht schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="rund li" id="gl" aria-label="Vorherige Farbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="rund re" id="gr" aria-label="Nächste Farbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="leiste arten-g" id="ga"></div>
   <div class="leiste views-g" id="gv"></div>
 </dialog>
 <dialog class="gross" id="gcmp" aria-label="Vergleich groß"><button class="rund zu" data-zu aria-label="Vergleich schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 
 <script>
 {
-const V=['nah','hof','heck','strasse','abend','nachtvorne','nachtheck','nachtseite'];
-const VN={nah:'Haube nah',hof:'Hof, Sonne',heck:'Landstraße Heck',strasse:'Landstraße vorn',abend:'Abend',nachtvorne:'Nacht vorn',nachtheck:'Nacht Heck',nachtseite:'Nacht Seite'};
+const V=['strasse','nah','heck','abend','nachtheck'];
+const VN={strasse:'Landstraße vorn',nah:'Haube nah',heck:'Landstraße Heck',abend:'Abend',nachtheck:'Nacht'};
+// Streifenart: Vorsatz im Dateinamen, Name, Maße, Linien von der Mitte nach außen als [Beginn, Breite] in mm
+const A=[
+ ['','Voll','Zwei Streifen, je 145 mm breit.',[[27.5,145]]],
+ ['schmal_','Schmal','Zwei Streifen, je 116 mm breit, 20 % schmäler.',[[27.5,116]]],
+ ['linien_','Drei Linien','Je Seite 62, 35 und 18 mm breit, zur Mitte hin breiter.',[[27.5,62],[104.5,35],[154.5,18]]]
+].map(([p,n,t,l])=>({p,n,t,l}));
 const G=[
- ['lemans','Le Mans','Rennsport-Klassiker als Streifen: Hauptfarbe auf den Bändern, Zweitfarbe als Strich in der Lücke oder an den Rändern.'],
- ['gold','Gold','Vom jetzigen Goldgelb bis zu dunklem Gold mit Metallic-Glitzer, dazu Champagner und Kupfer.'],
- ['gelb','Gelb und Orange','Mehr Leuchtkraft: je gelber, desto lauter auf Schwarz.'],
- ['mehr','Weitere Farben','Schwarz matt, Weiß, Metalltöne, Rot und Petrol.']];
+ ['gold','Gold','Vom jetzigen Goldgelb bis zu dunklem Gold mit Metallic-Glitzer, dazu Kupfer.'],
+ ['gelb','Gelb','Mehr Leuchtkraft: je gelber, desto lauter auf Schwarz.'],
+ ['mehr','Weitere Farben','Schwarz matt, Weiß und Metalltöne.']];
 const L=[
- ['lemans_gulf','lemans','Gulf',[.25,.56,.80],[.90,.18,0],null,'Hellblau mit orangem Mittelstrich, nach dem Gulf-Look aus Le Mans. Auf Schwarz am klarsten von den dreien.',1],
- ['lemans_martini','lemans','Martini',[.012,.035,.20],[.62,.012,.01],[.22,.52,.82],'Dunkelblau mit hellblauen Rändern und rotem Strich. Das Blau ist noch zu hell, beim echten Martini ist es fast Marine.'],
- ['lemans_787b','lemans','787B',[0,.28,.085],[.90,.22,0],null,'Grün mit orangem Strich, als Hommage an Mazdas Le-Mans-Sieger von 1991. Das Grün darf noch satter werden.'],
  ['farbe_goldgelb','gold','Goldgelb (jetzt)',[.60,.308,.010],null,null,'Der jetzige Stand: warmes Goldgelb als glänzende Folie.'],
  ['farbe_honiggold','gold','Honiggold',[.48,.21,.008],null,null,'Dunkler und wärmer als Goldgelb.'],
- ['farbe_altgold','gold','Altgold, Ocker',[.36,.20,.035],null,null,'Gedeckt, Richtung Ocker und Bronze.'],
  ['farbe_goldmetallic','gold','Gold metallic',[.62,.38,.07],null,null,'Goldgelb mit Metalleffekt. Wirkt vor allem dunkler, der Glitzer zeigt sich nur in der Sonne.'],
  ['farbe_dunkelgold','gold','Dunkelgold',[.24,.135,.030],null,null,'Senfgold ohne Metallic.'],
  ['farbe_dunkelgold_metallic','gold','Dunkelgold metallic',[.36,.215,.055],null,null,'Echtes dunkles Gold mit feinem Glitzer, in der Sonne warm glänzend.',1],
  ['farbe_bronzegold_metallic','gold','Bronzegold metallic',[.30,.15,.04],null,null,'Mehr Kupfer und Bronze, wärmer als Dunkelgold.'],
  ['farbe_altgold_metallic','gold','Altgold metallic',[.22,.125,.032],null,null,'Am dunkelsten. Im Schatten fast schwarz, in der Sonne edel.'],
  ['farbe_satingold','gold','Dunkelgold seidenmatt',[.36,.215,.055],null,null,'Dunkelgold metallic als seidenmatte Folie. Ruhiger und hochwertiger als Glanz.'],
- ['farbe_gold_weisser_rand','gold','Dunkelgold mit weißem Rand',[.36,.215,.055],null,[.80,.80,.78],'Mit 8 mm weißer Randlinie wie klassische Rallyestreifen. Greift das Weiß von Felgen und Bügel auf.'],
- ['farbe_champagner_metallic','gold','Champagner metallic',[.58,.47,.32],null,null,'Hell, kühl und edel.'],
  ['farbe_kupfer_metallic','gold','Kupfer metallic',[.46,.17,.075],null,null,'Warm, geht deutlich Richtung Orange. Passt zu den roten Sätteln.'],
  ['farbe_sonnengelb','gelb','Sonnengelb',[.70,.45,.006],null,null,'Weniger Rot als Goldgelb, leuchtet stärker auf Schwarz.'],
- ['farbe_zitronengelb','gelb','Zitronengelb',[.72,.62,.004],null,null,'Kühles, sattes Gelb, fast Signalfarbe.'],
  ['farbe_mandarine','gelb','Mandarine',[.70,.20,.004],null,null,'Gelb-Orange, passt noch gut zum Schwarz.',1],
- ['farbe_orange','gelb','Racing-Orange',[.75,.11,.002],null,null,'Am sportlichsten und am lautesten.'],
  ['farbe_schwarz_matt','mehr','Schwarz matt',[.019,.019,.020],null,null,'Ton in Ton: Matt neben Glanz statt Farbe. In der Sonne klar zu sehen, sonst sehr dezent.'],
  ['farbe_weiss','mehr','Weiß',[.80,.80,.78],null,null,'Passt am besten zu weißen Felgen und Bügel, sehr stimmig.',1],
  ['farbe_silber_metallic','mehr','Silber metallic',[.55,.56,.57],null,null,'Dezent, fast wie ein Werkswagen.'],
- ['farbe_gunmetal_metallic','mehr','Gunmetal metallic',[.13,.135,.14],null,null,'Auf Schwarz kaum zu sehen, ein Effekt für die Nähe.'],
- ['farbe_rot_metallic','mehr','Rot metallic',[.42,.010,.012],null,null,'Kräftiges, klares Rot. Mazdas Soul Red wäre tiefer.'],
- ['farbe_petrol','mehr','Petrol',[0,.16,.19],null,null,'Eher Türkis geworden, als Kontrast aber stark.']
+ ['farbe_gunmetal_metallic','mehr','Gunmetal metallic',[.13,.135,.14],null,null,'Auf Schwarz kaum zu sehen, ein Effekt für die Nähe.']
 ].map(([id,g,n,c,m,r,t,rec])=>({id,g,n,c,m,r,t,rec:!!rec}));
 const hex=c=>'#'+c.map(v=>Math.round(255*Math.min(1,v)**(1/2.2)).toString(16).padStart(2,'0')).join('');
 const swatch=v=>{const a=hex(v.c);if(!v.m&&!v.r)return a;const r=v.r?hex(v.r):a,m=v.m?hex(v.m):a;
  return `linear-gradient(90deg,${a} 0 22%,${r} 22% 30%,${a} 30% 44%,${m} 44% 56%,${a} 56% 70%,${r} 70% 78%,${a} 78%)`};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let have={};
+let art=0;
+const datei=(id,a=art)=>A[a].p+id;
 const src=(id,v)=>`img/${id}-${v}.jpg`;
 const src4k=(id,v)=>`img4k/${id}-${v}.webp`;
 // zeigt sofort das kleine Bild und tauscht es gegen das 4K-Bild, sobald das geladen und entpackt ist
 const scharf=(el,id,v,da)=>{const ziel=el.dataset.z=src4k(id,v);el.src=src(id,v);const g=new Image();g.src=ziel;
  return g.decode().then(()=>{if(el.dataset.z===ziel){el.src=ziel;da&&da()}}).catch(()=>{if(el.dataset.z===ziel)da&&da()})};
-const best=(id,v)=>{const h=have[id]||V;if(h.includes(v))return v;return ['nah','hof','strasse','heck','abend'].find(x=>h.includes(x))||v};
+const best=(id,v)=>{const h=have[id]||V;if(h.includes(v))return v;return V.find(x=>h.includes(x))||v};
 const $=i=>document.getElementById(i);
-let cur=0,view='hof',flip=0,timer=null,t0=0;
+let cur=0,view='strasse',flip=0,timer=null,t0=0;
 const DUR=2600;
 
 function accent(v){const r=document.documentElement.style;const c=v.c,l=.2126*c[0]+.7152*c[1]+.0722*c[2];
+ r.setProperty('--folie',l<.03?'#55575a':hex(c));
  r.setProperty('--acc',l<.02?(v.r?hex(v.r):'#6b6e73'):l>.6?'#8b8d90':hex(c))}
 function show(){
- const v=L[cur],w=best(v.id,view),im=[$('i0'),$('i1')][flip^=1],old=[$('i0'),$('i1')][flip^1];
+ const v=L[cur],f=datei(v.id),w=best(f,view),im=[$('i0'),$('i1')][flip^=1],old=[$('i0'),$('i1')][flip^1];
  const go=()=>{im.classList.remove('on');void im.offsetWidth;im.classList.add('on');old.classList.remove('on')};
- im.onload=go;im.alt=`${v.n}, ${VN[w]}`;im.src=src(v.id,w);if(im.complete&&im.naturalWidth)go();
- $('tag').textContent=VN[w];$('gap').style.display=w===view?'none':'block';
+ im.onload=go;im.alt=`${v.n}, ${A[art].n}, ${VN[w]}`;im.src=src(f,w);if(im.complete&&im.naturalWidth)go();
+ $('tag').textContent=`${A[art].n} · ${VN[w]}`;$('mass').textContent=A[art].t;$('gap').style.display=w===view?'none':'block';
  $('big').style.background=swatch(v);$('nm').textContent=v.n;$('note').textContent=v.t;
  $('grp').textContent=G.find(g=>g[0]===v.g)[1];
  document.querySelectorAll('.chip').forEach((c,i)=>c.setAttribute('aria-pressed',i===cur));
- document.querySelectorAll('.views button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===view);b.disabled=!(have[v.id]||V).includes(b.dataset.v)});
+ document.querySelectorAll('.views button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===view);b.disabled=!(have[f]||V).includes(b.dataset.v)});
+ document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===art));
  accent(v);if($('gross').open)gross();
- const n=L[(cur+1)%L.length];new Image().src=src(n.id,best(n.id,view));
- if(location.hash.slice(1)!==v.id.replace(/_/g,'-'))history.replaceState(null,'','#'+v.id.replace(/_/g,'-'));
+ const n=L[(cur+1)%L.length];new Image().src=src(datei(n.id),best(datei(n.id),view));
+ const h=f.replace(/_/g,'-');if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);
 }
+const nimm=a=>{art=(a+A.length)%A.length;show();gals()};
 function pick(i){cur=(i+L.length)%L.length;show()}
 function tick(now){if(!timer)return;const p=(now-t0)/DUR;$('prog').style.width=Math.min(100,p*100)+'%';
  if(p>=1){t0=now;pick(cur+1)}timer=requestAnimationFrame(tick)}
@@ -235,16 +246,21 @@ function play(on){if(on===undefined)on=!timer;cancelAnimationFrame(timer);timer=
  $('play').textContent=on?'Anhalten':'Alle durchspielen';if(on){t0=performance.now();timer=requestAnimationFrame(tick)}}
 
 $('views').innerHTML=V.map((v,i)=>`<button data-v="${v}" aria-pressed="false">${VN[v]}</button>`).join('');
+const bild=a=>`<svg viewBox="-200 0 400 144" aria-hidden="true">${a.l.map(([x,b])=>`<rect x="${x}" width="${b}" height="144" fill="var(--folie)"/><rect x="${-x-b}" width="${b}" height="144" fill="var(--folie)"/>`).join('')}</svg>`;
+$('arten').innerHTML=A.map((a,i)=>`<button data-a="${i}" aria-pressed="false">${bild(a)}${a.n}</button>`).join('');
+$('ga').innerHTML=A.map((a,i)=>`<button data-a="${i}" aria-pressed="false">${a.n}</button>`).join('');
 $('rail').innerHTML=G.map(([g,n])=>`<div><h3>${esc(n)}</h3><div class="chips">${L.map((v,i)=>v.g!==g?'':`<button class="chip" data-i="${i}" aria-pressed="false" aria-label="${esc(v.n)}" title="${esc(v.n)}" style="background:${swatch(v)}">${v.rec?'<span class="rec"></span>':''}</button>`).join('')}</div></div>`).join('');
-const gals=()=>{$('gals').innerHTML=G.map(([g,n,t])=>`<section class="band sec"><div class="wrap"><header><h2>${esc(n)}</h2><p class="lead">${esc(t)}</p></header><div class="gal">${L.map((v,i)=>v.g!==g?'':`<button class="card" data-i="${i}"><div class="pic"><img loading="lazy" alt="${esc(v.n)}, Hof" src="${src(v.id,best(v.id,'hof'))}"><img loading="lazy" alt="${esc(v.n)}, Haube nah" src="${src(v.id,best(v.id,'nah'))}"></div><div class="t"><b><i style="background:${swatch(v)}"></i>${esc(v.n)}</b><span>${esc(v.t)}</span></div></button>`).join('')}</div></div></section>`).join('');};
+const gals=()=>{$('gals').innerHTML=G.map(([g,n,t])=>`<section class="band sec"><div class="wrap"><header><h2>${esc(n)}</h2><p class="lead">${esc(t)}</p></header><div class="gal">${L.map((v,i)=>v.g!==g?'':`<button class="card" data-i="${i}"><div class="pic"><img loading="lazy" alt="${esc(v.n)}, Haube nah" src="${src(datei(v.id),best(datei(v.id),'nah'))}"><img loading="lazy" alt="${esc(v.n)}, Heck" src="${src(datei(v.id),best(datei(v.id),'heck'))}"></div><div class="t"><b><i style="background:${swatch(v)}"></i>${esc(v.n)}</b><span>${esc(v.t)}</span></div></button>`).join('')}</div></div></section>`).join('');};
 
 document.addEventListener('click',e=>{
  const c=e.target.closest('.chip,.card');if(c){play(false);pick(+c.dataset.i);if(c.classList.contains('card'))oeffne($('gross'));return}
+ const s=e.target.closest('[data-a]');if(s){nimm(+s.dataset.a);return}
  const b=e.target.closest('.views button,.views-g button');if(b){view=b.dataset.v;show();syncCmp()}});
 $('prev').onclick=()=>{play(false);pick(cur-1)};$('next').onclick=()=>{play(false);pick(cur+1)};$('play').onclick=()=>play();
 addEventListener('keydown',e=>{if(/SELECT|INPUT/.test(e.target.tagName))return;
  if(e.key==='ArrowRight'){play(false);pick(cur+1)}else if(e.key==='ArrowLeft'){play(false);pick(cur-1)}
- else if(/^[1-8]$/.test(e.key)){view=V[+e.key-1];show();syncCmp()}});
+ else if(e.key.toLowerCase()==='s'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)nimm(art+1);
+ else if(/^[1-5]$/.test(e.key)){view=V[+e.key-1];show();syncCmp()}});
 
 // Großansicht: Tippen oder Mausrad zoomt, Ziehen verschiebt, Wischen wechselt die Farbe
 const bu=$('buehne'),gi=$('gi'),Z={s:1,x:0,y:0};
@@ -254,8 +270,8 @@ function lege(){const W=bu.clientWidth,H=bu.clientHeight,f=Math.min(W/1200,H/900
  gi.style.width=1200*f+'px';gi.style.height=900*f+'px';gi.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;bu.classList.toggle('nah',Z.s>1.01)}
 function zoom(s,px,py){s=Math.max(1,Math.min(8,s));const q=s/Z.s;Z.x=px-(px-Z.x)*q;Z.y=py-(py-Z.y)*q;Z.s=s;lege()}
 const nahstufe=()=>{const W=bu.clientWidth,H=bu.clientHeight;return Math.max(2.5,Math.max(W/1200,H/900)/Math.min(W/1200,H/900))};
-function gross(){const v=L[cur],w=best(v.id,view);if(gi.dataset.z!==src4k(v.id,w)){$('gross').classList.add('laedt');scharf(gi,v.id,w,()=>$('gross').classList.remove('laedt'))}gi.alt=`${v.n}, ${VN[w]}`;$('gn').textContent=v.n;$('gf').style.background=swatch(v);
- $('gv').querySelectorAll('button').forEach(b=>{const an=b.dataset.v===w;b.setAttribute('aria-pressed',an);b.disabled=!(have[v.id]||V).includes(b.dataset.v);
+function gross(){const v=L[cur],f=datei(v.id),w=best(f,view);if(gi.dataset.z!==src4k(f,w)){$('gross').classList.add('laedt');scharf(gi,f,w,()=>$('gross').classList.remove('laedt'))}gi.alt=`${v.n}, ${A[art].n}, ${VN[w]}`;$('gn').textContent=v.n;$('gf').style.background=swatch(v);
+ $('gv').querySelectorAll('button').forEach(b=>{const an=b.dataset.v===w;b.setAttribute('aria-pressed',an);b.disabled=!(have[f]||V).includes(b.dataset.v);
   if(an){const l=$('gv');l.scrollLeft=b.offsetLeft-(l.clientWidth-b.offsetWidth)/2}})}
 function oeffne(d){play(false);d.showModal();document.documentElement.style.overflow='hidden';
  if(d===$('gross')){Z.s=1;Z.x=Z.y=0;gross();lege()}
@@ -284,11 +300,12 @@ bu.addEventListener('wheel',e=>{e.preventDefault();zoom(Z.s*Math.exp(-e.deltaY*.
 // Vergleich
 const opts=L.map((v,i)=>`<option value="${i}">${esc(v.n)}</option>`).join('');
 $('sa').innerHTML=opts;$('sb').innerHTML=opts;$('sv').innerHTML=V.map(v=>`<option value="${v}">${VN[v]}</option>`).join('');
-$('sa').value=3;$('sb').value=8;$('sv').value='nah';
-function cmp(){const a=L[$('sa').value],b=L[$('sb').value],v=$('sv').value;
- const q=$('gcmp').open?scharf:(el,id,w)=>{delete el.dataset.z;el.src=src(id,w)};q($('wa'),a.id,best(a.id,v));q($('wb'),b.id,best(b.id,v));$('wa').alt=a.n;$('wb').alt=b.n;$('la').textContent=a.n;$('lb').textContent=b.n}
+$('ta').innerHTML=$('tb').innerHTML=A.map((a,i)=>`<option value="${i}">${a.n}</option>`).join('');
+$('sa').value=$('sb').value=Math.max(0,L.findIndex(v=>v.id==='farbe_dunkelgold_metallic'));$('ta').value=0;$('tb').value=1;$('sv').value='nah';
+function cmp(){const a=L[$('sa').value],b=L[$('sb').value],v=$('sv').value,x=+$('ta').value,y=+$('tb').value,fa=datei(a.id,x),fb=datei(b.id,y),na=`${a.n}, ${A[x].n}`,nb=`${b.n}, ${A[y].n}`;
+ const q=$('gcmp').open?scharf:(el,id,w)=>{delete el.dataset.z;el.src=src(id,w)};q($('wa'),fa,best(fa,v));q($('wb'),fb,best(fb,v));$('wa').alt=na;$('wb').alt=nb;$('la').textContent=na;$('lb').textContent=nb}
 function syncCmp(){}
-['sa','sb','sv'].forEach(i=>$(i).onchange=cmp);
+['sa','sb','sv','ta','tb'].forEach(i=>$(i).onchange=cmp);
 const setX=x=>{$('wipe').style.setProperty('--x',x+'%');$('sx').value=x};
 $('sx').oninput=e=>setX(e.target.value);
 const drag=e=>{const r=$('wipe').getBoundingClientRect();setX(Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))))};
@@ -300,7 +317,8 @@ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!matchMedia('(pr
 io.observe($('wipe'));
 
 fetch('bilder.json').then(r=>r.json()).then(d=>{have=d}).catch(()=>{}).finally(()=>{
- gals();const h=location.hash.slice(1).replace(/-/g,'_'),i=L.findIndex(v=>v.id===h);if(i>=0)cur=i;show();cmp()});
+ const h=location.hash.slice(1).replace(/-/g,'_'),j=A.findIndex(a=>a.p&&h.startsWith(a.p));if(j>0)art=j;
+ const i=L.findIndex(v=>v.id===h.slice(A[art].p.length));cur=i>=0?i:L.findIndex(v=>v.id==='farbe_dunkelgold_metallic');gals();show();cmp()});
 }
 </script>
 </body>
