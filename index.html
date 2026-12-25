@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MX-5 Streifen-Shoot-out</title>
-<meta name="description" content="15 Folien in drei Streifenarten auf einem schwarzen Mazda MX-5, jede in fünf Ansichten und in 4K zum Heranzoomen.">
+<meta name="description" content="15 Folien in vier Streifenarten auf einem schwarzen Mazda MX-5, jede in fünf Ansichten und in 4K zum Heranzoomen.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MX-5 Streifen-Shoot-out">
-<meta property="og:description" content="15 Folien in drei Streifenarten auf einem schwarzen Mazda MX-5, jede in fünf Ansichten und in 4K zum Heranzoomen.">
+<meta property="og:description" content="15 Folien in vier Streifenarten auf einem schwarzen Mazda MX-5, jede in fünf Ansichten und in 4K zum Heranzoomen.">
 <meta property="og:url" content="https://semtexkg.github.io/mx5-streifen-shootout/">
 <meta property="og:image" content="https://semtexkg.github.io/mx5-streifen-shootout/thumb.jpg">
 <meta property="og:image:width" content="1200">
@@ -57,7 +57,7 @@ button,select,input{font:inherit;color:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wahl{display:grid;gap:6px}
 .wahl h3{font-size:17px;font-family:"Instrument Sans",sans-serif;font-weight:600}
-.arten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.arten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .arten button{min-height:44px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;gap:6px;justify-items:center;font-size:15px}
 .arten button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .arten svg{width:72px;height:26px;border-radius:4px;background:#17181a}
@@ -133,7 +133,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
     <div class="prog"><i id="prog"></i></div>
   </div>
   <div class="info">
-    <div><h1>MX-5 Streifen-Shoot-out</h1><p class="lead" style="margin-top:10px">15 Folien auf dem schwarzen ND2, jede in drei Streifenarten und fünf Ansichten. Pfeiltasten wechseln die Farbe, 1 bis 5 die Ansicht, S die Streifen. Ein Klick aufs Bild zeigt es groß und in 4K, dort lässt es sich bis in die Details heranzoomen.</p></div>
+    <div><h1>MX-5 Streifen-Shoot-out</h1><p class="lead" style="margin-top:10px">15 Folien auf dem schwarzen ND2, jede in vier Streifenarten und fünf Ansichten. Pfeiltasten wechseln die Farbe, 1 bis 5 die Ansicht, S die Streifen. Ein Klick aufs Bild zeigt es groß und in 4K, dort lässt es sich bis in die Details heranzoomen.</p></div>
     <div class="name"><div class="big" id="big"></div><div><div class="grp" id="grp"></div><h2 id="nm"></h2></div></div>
     <p class="note" id="note"></p>
     <div class="wahl"><h3 id="ha">Streifen</h3><div class="arten" id="arten" role="group" aria-labelledby="ha"></div><p class="grp" id="mass"></p></div>
@@ -181,7 +181,8 @@ const VN={strasse:'Landstraße vorn',nah:'Haube nah',heck:'Landstraße Heck',abe
 const A=[
  ['','Voll','Zwei Streifen, je 145 mm breit.',[[27.5,145]]],
  ['schmal_','Schmal','Zwei Streifen, je 116 mm breit, 20 % schmäler.',[[27.5,116]]],
- ['linien_','Drei Linien','Je Seite 62, 35 und 18 mm breit, zur Mitte hin breiter.',[[27.5,62],[104.5,35],[154.5,18]]]
+ ['linien_','Drei Linien','Je Seite 62, 35 und 18 mm breit, zur Mitte hin breiter.',[[27.5,62],[104.5,35],[154.5,18]]],
+ ['begleit_','Begleitlinie','Je Seite 116 mm Streifen, 18 mm Abstand und 18 mm Linie.',[[27.5,116],[161.5,18]]]
 ].map(([p,n,t,l])=>({p,n,t,l}));
 const G=[
  ['gold','Gold','Vom jetzigen Goldgelb bis zu dunklem Gold mit Metallic-Glitzer, dazu Kupfer.'],
